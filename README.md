@@ -1,4 +1,4 @@
-FailSafe WeatherMonitor
+#FailSafe WeatherMonitor
 
 Om projektet
 
