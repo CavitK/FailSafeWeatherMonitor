@@ -1,111 +1,117 @@
-FailSafe WeatherMonitor
+# FailSafeWeatherMonitor
 
-Om projektet
+Ett konsolbaserat väderprogram utvecklat som en del av min utbildning inom systemutveckling.
 
-FailSafe WeatherMonitor är ett konsolprogram som jag har utvecklat som en del av min utbildning inom systemutveckling.
+## Om projektet
 
-Syftet med projektet är att kunna hämta, importera och visa väderdata från olika datakällor. Programmet använder en SQL Server-databas för att spara väderinformationen så att den kan användas senare.
+FailSafeWeatherMonitor är ett program som kan importera historisk väderdata, hämta aktuell väderinformation och visa statistik över sparad data.
 
-Under arbetet har jag fått använda bland annat C#, Entity Framework Core, SQL Server och ett externt väder-API.
+Programmet använder en SQL Server-databas för att lagra väderinformationen. Projektet är utvecklat i C# med Entity Framework Core och använder Open-Meteo API för att hämta aktuell väderdata.
 
-Funktioner
+## Funktioner
 
-Programmet har följande funktioner:
+Programmet innehåller följande funktioner:
 
-Importera historisk väderdata från en JSON-fil.
+- **JSON-import:** Importerar historisk väderdata från en JSON-fil.
+- **Datavalidering:** Kontrollerar att importerad data har korrekt format och innehåll.
+- **Felhantering:** Sparar felaktiga rader i en separat fellogg.
+- **API-hämtning:** Hämtar aktuell väderdata från Open-Meteo API.
+- **Databaslagring:** Sparar väderinformationen i SQL Server.
+- **Dubblettkontroll:** Kontrollerar om väderdata redan finns i databasen.
+- **Statistik:** Visar sparad väderdata och beräknar högsta, lägsta och genomsnittliga temperatur.
 
-Kontrollera och validera importerad data.
+## Tekniker och verktyg
 
-Hantera felaktiga rader och spara dem i en separat fellogg.
+| Teknik | Användningsområde |
+|---|---|
+| C# | Programmeringsspråk |
+| .NET 10 | Utvecklingsplattform |
+| Entity Framework Core | Databashantering |
+| SQL Server | Lagring av väderdata |
+| LINQ | Filtrering och beräkningar |
+| JSON | Import av historisk väderdata |
+| Open-Meteo API | Hämtning av aktuell väderdata |
+| Spectre.Console | Presentation av information i konsolen |
+| Visual Studio | Utvecklingsmiljö |
 
-Hämta aktuell väderdata från Open-Meteo API.
+## Projektstruktur
 
-Spara väderdata i en SQL Server-databas.
+Projektet är uppdelat i olika mappar för att hålla koden organiserad och göra den enklare att arbeta med.
 
-Kontrollera så att samma väderdata inte sparas flera gånger.
+```text
+FailSafeWeatherMonitor/
+│
+├── Data/
+│   ├── WeatherDbContext.cs
+│   └── WeatherDbContextFactory.cs
+│
+├── Migrations/
+│
+├── Models/
+│   └── WeatherDataPoint.cs
+│
+├── Services/
+│   ├── JsonImportService.cs
+│   ├── WeatherApiService.cs
+│   └── WeatherStatisticsService.cs
+│
+├── Program.cs
+├── appsettings.json
+└── weatherdata.json
+```
 
-Visa sparad väderdata i en tabell.
-
-Beräkna högsta, lägsta och genomsnittliga temperatur.
-
-Tekniker och verktyg
-
-Följande tekniker har använts i projektet:
-
-C#
-
-.NET 10
-
-Entity Framework Core
-
-SQL Server
-
-LINQ
-
-JSON
-
-Open-Meteo API
-
-Spectre.Console
-
-Visual Studio
-
-Projektstruktur
-
-Projektet är uppdelat i olika mappar för att hålla koden organiserad.
-
-Data – Innehåller databasanslutning och DbContext.
-
-Models – Innehåller modellen för väderdata.
-
-Migrations – Innehåller databasens migrationer.
-
-Services – Innehåller funktionerna för JSON-import, API-hämtning och statistik.
-
-Databas
+## Databas
 
 Databasen hanteras med Entity Framework Core och Code First.
 
-Det innebär att databasens struktur skapas utifrån programmets modeller. Migrationer används för att skapa och uppdatera databasen.
+Databasens struktur utgår från programmets modeller. Med hjälp av migrationer kan databasen skapas och uppdateras när strukturen förändras.
 
-Väderdata
+## Väderdata
 
-Den historiska väderinformationen läses in från en JSON-fil.
+Programmet använder två olika datakällor:
 
-För aktuell väderdata används Open-Meteo API. Informationen hämtas och sparas sedan i databasen.
+**Historisk väderdata**
 
-Programmet kontrollerar även om väderdata redan finns i databasen för att undvika dubbletter.
+Läses in från filen `weatherdata.json`. Informationen kontrolleras innan den sparas i databasen.
 
-Starta programmet
+**Aktuell väderdata**
+
+Hämtas från Open-Meteo API och sparas sedan i SQL Server.
+
+Programmet kontrollerar även om informationen redan finns i databasen för att undvika dubbletter.
+
+## Starta programmet
 
 För att köra projektet behöver du:
 
-Visual Studio.
+- Visual Studio
+- .NET 10 SDK
+- SQL Server
+- En korrekt anslutningssträng i `appsettings.json`
 
-.NET 10 SDK.
+När databasen är konfigurerad kan programmet startas från Visual Studio.
 
-SQL Server.
-
-En korrekt anslutningssträng i appsettings.json.
-
-När databasen är konfigurerad kan projektet startas från Visual Studio.
-
-Meny
+## Programmets meny
 
 När programmet startar visas följande meny:
 
-Importera historisk väderdata
+```text
+1. Importera historisk väderdata
+2. Hämta aktuell väderdata
+3. Visa väderstatistik
+4. Avsluta
+```
 
-Hämta aktuell väderdata
+## Vad jag har lärt mig
 
-Visa väderstatistik
+Genom projektet har jag fått praktisk erfarenhet av att arbeta med C#, databaser och olika datakällor.
 
-Avsluta
+Jag har bland annat arbetat med:
 
-Vad jag har lärt mig
+- Import och validering av JSON-data.
+- API-anrop och hämtning av extern information.
+- SQL Server och Entity Framework Core.
+- Felhantering och kontroll av dubbletter.
+- Uppdelning av kod i separata klasser och tjänster.
 
-Genom projektet har jag fått mer erfarenhet av att arbeta med C# och databaser. Jag har bland annat fått arbeta med JSON-import, API-anrop, felhantering och Entity Framework Core.
-
-Jag har också fått en bättre förståelse för hur olika delar av ett program kan delas upp i separata klasser och tjänster.
-
-Projektet har varit ett bra sätt att få praktisk erfarenhet av att bygga ett program från grunden.
+Projektet har gett mig en bättre förståelse för hur man bygger upp ett konsolprogram och hur olika delar kan samarbeta för att skapa en fungerande applikation.
