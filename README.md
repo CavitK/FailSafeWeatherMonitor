@@ -1,4 +1,4 @@
-# FailSafeWeatherMonitor
+ FailSafeWeatherMonitor
 
 Ett konsolbaserat väderprogram utvecklat som en del av min utbildning inom systemutveckling.
 
@@ -12,13 +12,13 @@ Programmet använder en SQL Server-databas för att lagra väderinformationen. P
 
 Programmet innehåller följande funktioner:
 
-- **JSON-import:** Importerar historisk väderdata från en JSON-fil.
-- **Datavalidering:** Kontrollerar att importerad data har korrekt format och innehåll.
-- **Felhantering:** Sparar felaktiga rader i en separat fellogg.
-- **API-hämtning:** Hämtar aktuell väderdata från Open-Meteo API.
-- **Databaslagring:** Sparar väderinformationen i SQL Server.
-- **Dubblettkontroll:** Kontrollerar om väderdata redan finns i databasen.
-- **Statistik:** Visar sparad väderdata och beräknar högsta, lägsta och genomsnittliga temperatur.
+- JSON-import: Importerar historisk väderdata från en JSON-fil.
+- Datavalidering: Kontrollerar att importerad data har korrekt format och innehåll.
+- Felhantering: Sparar felaktiga rader i en separat fellogg.
+- API-hämtning: Hämtar aktuell väderdata från Open-Meteo API.
+- Databaslagring: Sparar väderinformationen i SQL Server.
+- Dubblettkontroll: Kontrollerar om väderdata redan finns i databasen.
+- Statistik: Visar sparad väderdata och beräknar högsta, lägsta och genomsnittliga temperatur.
 
 ## Tekniker och verktyg
 
@@ -38,7 +38,7 @@ Programmet innehåller följande funktioner:
 
 Projektet är uppdelat i olika mappar för att hålla koden organiserad och göra den enklare att arbeta med.
 
-```text
+```
 FailSafeWeatherMonitor/
 │
 ├── Data/
@@ -70,15 +70,19 @@ Databasens struktur utgår från programmets modeller. Med hjälp av migrationer
 
 Programmet använder två olika datakällor:
 
-**Historisk väderdata**
+Historisk väderdata
 
-Läses in från filen `weatherdata.json`. Informationen kontrolleras innan den sparas i databasen.
+Läses in från filen weatherdata.json. Informationen kontrolleras innan den sparas i databasen.
 
-**Aktuell väderdata**
+Aktuell väderdata
 
 Hämtas från Open-Meteo API och sparas sedan i SQL Server.
 
 Programmet kontrollerar även om informationen redan finns i databasen för att undvika dubbletter.
+
+## Felloggning
+
+Felaktiga rader från weatherdata.json sparas i bad_data.log. Filen hamnar i mappen bin/Debug/net10.0/ och skrivs över vid varje import.
 
 ## Starta programmet
 
@@ -87,15 +91,20 @@ För att köra projektet behöver du:
 - Visual Studio
 - .NET 10 SDK
 - SQL Server
-- En korrekt anslutningssträng i `appsettings.json`
 
-När databasen är konfigurerad kan programmet startas från Visual Studio.
+När programmet startas första gången behöver databasen skapas. Anslutningssträngen i appsettings.json använder (localdb)\MSSQLLocalDB. Skapa databasen med följande kommando:
+
+```
+dotnet ef database update --project FailSafeWeatherMonitor
+```
+
+Därefter kan programmet startas från Visual Studio.
 
 ## Programmets meny
 
 När programmet startar visas följande meny:
 
-```text
+```
 1. Importera historisk väderdata
 2. Hämta aktuell väderdata
 3. Visa väderstatistik
