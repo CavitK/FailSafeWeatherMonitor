@@ -95,7 +95,7 @@ För att köra projektet behöver du:
 När programmet startas första gången behöver databasen skapas. Anslutningssträngen i appsettings.json använder (localdb)\MSSQLLocalDB. Skapa databasen med följande kommando:
 
 ```
-dotnet ef database update --project FailSafeWeatherMonitor
+dotnet ef database update
 ```
 
 Därefter kan programmet startas från Visual Studio.
