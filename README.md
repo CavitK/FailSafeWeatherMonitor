@@ -1,4 +1,4 @@
- FailSafeWeatherMonitor
+# FailSafeWeatherMonitor
 
 Ett konsolbaserat väderprogram utvecklat som en del av min utbildning inom systemutveckling.
 
